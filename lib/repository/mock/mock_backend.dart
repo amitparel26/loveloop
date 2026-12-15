@@ -246,6 +246,7 @@ class MockBackend {
       if (!settings.showMe.accepts(p.gender ?? Gender.woman)) return false;
       if (p.age < settings.minAge || p.age > settings.maxAge) return false;
       if ((p.distanceKm ?? 0) > settings.maxDistanceKm) return false;
+      if (settings.verifiedOnly && !p.isVerified) return false;
       return true;
     }).toList();
   }

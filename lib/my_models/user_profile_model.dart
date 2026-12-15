@@ -18,6 +18,9 @@ class UserProfileModel {
   bool isVerified;
   bool isOnline;
 
+  /// Own profile only: which of [photos] is the verified selfie
+  String? verifiedPhoto;
+
   UserProfileModel({
     this.id,
     this.name,
@@ -34,10 +37,15 @@ class UserProfileModel {
     this.distanceKm,
     this.isVerified = false,
     this.isOnline = false,
+    this.verifiedPhoto,
   })  : photos = photos ?? [],
         interests = interests ?? [];
 
   int get age => calculateAge(dateOfBirth);
+
+  /// The verified selfie is still one of the photos
+  bool get hasVerifiedPhoto =>
+      verifiedPhoto != null && photos.contains(verifiedPhoto);
 
   String? get mainPhoto => photos.isNotEmpty ? photos.first : null;
 
@@ -73,6 +81,7 @@ class UserProfileModel {
       distanceKm: (json['distance_km'] as num?)?.toDouble(),
       isVerified: json['is_verified'] ?? false,
       isOnline: json['is_online'] ?? false,
+      verifiedPhoto: json['verified_photo'],
     );
   }
 
@@ -92,6 +101,7 @@ class UserProfileModel {
         'distance_km': distanceKm,
         'is_verified': isVerified,
         'is_online': isOnline,
+        'verified_photo': verifiedPhoto,
       };
 
   UserProfileModel copy() => UserProfileModel.fromJson(toJson());

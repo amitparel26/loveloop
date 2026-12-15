@@ -150,6 +150,20 @@ class _DiscoverySettingsViewState extends State<DiscoverySettingsView> {
                   _card(
                     child: SwitchListTile(
                       contentPadding: EdgeInsets.zero,
+                      value: s.verifiedOnly,
+                      activeTrackColor: AppColours.primary,
+                      onChanged: provider.setVerifiedOnly,
+                      secondary: Icon(Icons.verified,
+                          color: AppColours.superLikeColor, size: 26.r),
+                      title: Text(StringConstants.verifiedOnly.tr(),
+                          style: textStyleLabel(tupleTextStyle: tuplePMedium)),
+                      subtitle: Text(StringConstants.verifiedOnlyHint.tr(),
+                          style: textStyleLight(tupleTextStyle: tupleSmall)),
+                    ),
+                  ),
+                  _card(
+                    child: SwitchListTile(
+                      contentPadding: EdgeInsets.zero,
                       value: s.showMeOnLoveLoop,
                       activeTrackColor: AppColours.primary,
                       onChanged: provider.setVisible,

@@ -82,6 +82,16 @@ class StringConstants {
   static const String camera = 'camera';
   static const String gallery = 'gallery';
   static const String removePhoto = 'remove_photo';
+  static const String verifyPhotoTitle = 'verify_photo_title';
+  static const String verifyPhotoHint = 'verify_photo_hint';
+  static const String takeSelfie = 'take_selfie';
+  static const String retakeSelfie = 'retake_selfie';
+  static const String verifyingPhoto = 'verifying_photo';
+  static const String photoVerified = 'photo_verified';
+  static const String photoVerifiedHint = 'photo_verified_hint';
+  static const String verificationFailed = 'verification_failed';
+  static const String photoSlotsFull = 'photo_slots_full';
+  static const String photosRequired = 'photos_required';
   static const String tabDiscover = 'tab_discover';
   static const String tabLikes = 'tab_likes';
   static const String tabChats = 'tab_chats';
@@ -154,6 +164,8 @@ class StringConstants {
   static const String ageRange = 'age_range';
   static const String showMeOnLoveLoop = 'show_me_on_love_loop';
   static const String showMeOnLoveLoopHint = 'show_me_on_love_loop_hint';
+  static const String verifiedOnly = 'verified_only';
+  static const String verifiedOnlyHint = 'verified_only_hint';
   static const String account = 'account';
   static const String logout = 'logout';
   static const String logoutConfirm = 'logout_confirm';

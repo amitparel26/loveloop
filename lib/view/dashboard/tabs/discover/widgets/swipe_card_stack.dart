@@ -138,8 +138,9 @@ class _SwipeCardStackState extends State<SwipeCardStack>
   }
 
   /// -1..1 progress used for the LIKE / NOPE / SUPER stamps
-  double get _likeProgress =>
-      _size.width == 0 ? 0.0 : (_drag.dx / (_size.width * 0.28)).clamp(-1.0, 1.0).toDouble();
+  double get _likeProgress => _size.width == 0
+      ? 0.0
+      : (_drag.dx / (_size.width * 0.28)).clamp(-1.0, 1.0).toDouble();
 
   double get _superProgress => _size.height == 0
       ? 0.0

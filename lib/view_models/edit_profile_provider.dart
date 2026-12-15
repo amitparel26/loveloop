@@ -8,9 +8,10 @@ import 'package:love_loop/my_models/user_profile_model.dart';
 import 'package:love_loop/utils/navigator_utils.dart';
 import 'package:love_loop/utils/utils.dart';
 import 'package:love_loop/view_models/auth_provider.dart';
+import 'package:love_loop/view_models/photo_verification_mixin.dart';
 import 'package:provider/provider.dart';
 
-class EditProfileProvider with ChangeNotifier {
+class EditProfileProvider with ChangeNotifier, PhotoVerificationMixin {
   final ImagePicker _picker = ImagePicker();
 
   final TextEditingController bioController = TextEditingController();
@@ -21,6 +22,15 @@ class EditProfileProvider with ChangeNotifier {
 
   UserProfileModel draft = UserProfileModel();
   bool isSaving = false;
+
+  @override
+  List<String> get verificationPhotos => draft.photos;
+
+  @override
+  String? get verifiedPhoto => draft.verifiedPhoto;
+
+  @override
+  set verifiedPhoto(String? value) => draft.verifiedPhoto = value;
 
   void init(UserProfileModel? profile) {
     draft = profile?.copy() ?? UserProfileModel();
@@ -64,6 +74,7 @@ class EditProfileProvider with ChangeNotifier {
 
   void removePhoto(int index) {
     if (draft.photos.length <= minProfilePhotos) return;
+    if (draft.photos[index] == draft.verifiedPhoto) return; // retake instead
     draft.photos.removeAt(index);
     notifyListeners();
   }
@@ -76,6 +87,11 @@ class EditProfileProvider with ChangeNotifier {
 
   Future<void> save({required BuildContext context}) async {
     closeKeyboard(context: context);
+    if (!hasRequiredPhotos) {
+      showCustomToast(
+          toastMsg: StringConstants.photosRequired.tr(), isError: true);
+      return;
+    }
     draft.bio = bioController.text.trim();
     draft.jobTitle = jobController.text.trim();
     draft.company = companyController.text.trim();

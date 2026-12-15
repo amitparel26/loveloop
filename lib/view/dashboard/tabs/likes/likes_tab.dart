@@ -43,33 +43,45 @@ class _LikesTabState extends State<LikesTab> {
     return SafeArea(
       bottom: false,
       child: Consumer<LikesProvider>(builder: (context, provider, _) {
-        return Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Padding(
-              padding: EdgeInsets.fromLTRB(
-                  spacingXL.w, spacingLG.h, spacingXL.w, spacingXS.h),
-              child: Text(StringConstants.likesYouTitle.tr(),
-                  style: textStyleHeading(tupleTextStyle: tupleHeading4)),
-            ),
-            Padding(
-              padding: EdgeInsets.symmetric(horizontal: spacingXL.w),
-              child: Text(
-                StringConstants.likesCount.tr(args: ['${provider.likes.length}']),
-                style: textStyleLight(tupleTextStyle: tuplePRegular),
+        final isEmpty =
+            !provider.isLoading && !provider.hasError && provider.likes.isEmpty;
+        // the empty state is centred on the whole tab, like on the other
+        // tabs, with the header drawn over it
+        return Stack(fit: StackFit.expand, children: [
+          if (isEmpty)
+            Positioned.fill(child: _buildBody(context, provider, sub)),
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Padding(
+                padding: EdgeInsets.fromLTRB(
+                    spacingXL.w, spacingLG.h, spacingXL.w, spacingXS.h),
+                child: Text(StringConstants.likesYouTitle.tr(),
+                    style: textStyleHeading(tupleTextStyle: tupleHeading4)),
               ),
-            ),
-            if (provider.likes.isNotEmpty && !sub.plan.canSeeLikesForFree)
-              _PlanBanner(plan: sub.plan),
-            Expanded(child: _buildBody(context, provider, sub)),
-          ],
-        );
+              Padding(
+                padding: EdgeInsets.symmetric(horizontal: spacingXL.w),
+                child: Text(
+                  StringConstants.likesCount
+                      .tr(args: ['${provider.likes.length}']),
+                  style: textStyleLight(tupleTextStyle: tuplePRegular),
+                ),
+              ),
+              if (provider.likes.isNotEmpty && !sub.plan.canSeeLikesForFree)
+                _PlanBanner(plan: sub.plan),
+              Expanded(
+                  child: isEmpty
+                      ? const SizedBox.shrink()
+                      : _buildBody(context, provider, sub)),
+            ],
+          ),
+        ]);
       }),
     );
   }
 
-  Widget _buildBody(BuildContext context, LikesProvider provider,
-      SubscriptionProvider sub) {
+  Widget _buildBody(
+      BuildContext context, LikesProvider provider, SubscriptionProvider sub) {
     if (provider.isLoading) {
       return const Center(
           child: CircularProgressIndicator(color: AppColours.primary));
@@ -82,14 +94,19 @@ class _LikesTabState extends State<LikesTab> {
       return RefreshIndicator(
         color: AppColours.primary,
         onRefresh: () => provider.loadLikes(plan: sub.plan),
-        child: ListView(
-          children: [
-            SizedBox(height: 80.h),
-            NoDataFoundWidget(
-              title: StringConstants.noLikesYet.tr(),
-              subtitle: StringConstants.noLikesYetHint.tr(),
+        // fills the space below the header so the empty state is centred,
+        // and still scrolls so pull-to-refresh works
+        child: LayoutBuilder(
+          builder: (context, constraints) => SingleChildScrollView(
+            physics: const AlwaysScrollableScrollPhysics(),
+            child: SizedBox(
+              height: constraints.maxHeight,
+              child: NoDataFoundWidget(
+                title: StringConstants.noLikesYet.tr(),
+                subtitle: StringConstants.noLikesYetHint.tr(),
+              ),
             ),
-          ],
+          ),
         ),
       );
     }
@@ -145,8 +162,12 @@ class _PlanBanner extends StatelessWidget {
         ),
         child: Row(
           children: [
-            Icon(isPayPerMatch ? Icons.lock_open_rounded : Icons.workspace_premium,
-                color: Colors.white, size: 28.r),
+            Icon(
+                isPayPerMatch
+                    ? Icons.lock_open_rounded
+                    : Icons.workspace_premium,
+                color: Colors.white,
+                size: 28.r),
             SizedBox(width: spacingMD.w),
             Expanded(
               child: Column(

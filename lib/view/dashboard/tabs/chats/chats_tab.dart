@@ -54,7 +54,8 @@ class ChatsTab extends StatelessWidget {
                   padding: EdgeInsets.fromLTRB(
                       spacingXL.w, spacingLG.h, spacingXL.w, spacingMD.h),
                   child: Text(StringConstants.newMatches.tr(),
-                      style: textStyleHeading(tupleTextStyle: tupleLargeSemiBold)),
+                      style:
+                          textStyleHeading(tupleTextStyle: tupleLargeSemiBold)),
                 ),
                 if (newMatches.isEmpty)
                   Padding(
@@ -81,7 +82,8 @@ class ChatsTab extends StatelessWidget {
                   padding: EdgeInsets.fromLTRB(
                       spacingXL.w, spacingXL.h, spacingXL.w, spacingSM.h),
                   child: Text(StringConstants.messages.tr(),
-                      style: textStyleHeading(tupleTextStyle: tupleLargeSemiBold)),
+                      style:
+                          textStyleHeading(tupleTextStyle: tupleLargeSemiBold)),
                 ),
                 if (conversations.isEmpty)
                   Padding(

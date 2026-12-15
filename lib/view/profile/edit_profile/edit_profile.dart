@@ -13,6 +13,7 @@ import 'package:love_loop/repository/mock/mock_backend.dart';
 import 'package:love_loop/utils/responsive_utils.dart';
 import 'package:love_loop/utils/utils.dart';
 import 'package:love_loop/view/common/widgets/photo_grid_editor.dart';
+import 'package:love_loop/view/common/widgets/photo_verification_card.dart';
 import 'package:love_loop/view_models/auth_provider.dart';
 import 'package:love_loop/view_models/edit_profile_provider.dart';
 import 'package:provider/provider.dart';
@@ -68,10 +69,16 @@ class _EditProfileViewState extends State<EditProfileView> {
                       _section(StringConstants.addPhotos.tr()),
                       PhotoGridEditor(
                         photos: draft.photos,
+                        verifiedPhoto: draft.verifiedPhoto,
                         onPick: provider.pickPhoto,
                         onRemove: provider.removePhoto,
                         onSample: provider.addSamplePhoto,
                         onMakeMain: provider.makeMainPhoto,
+                      ),
+                      PhotoVerificationCard(
+                        isVerified: provider.hasVerifiedPhoto,
+                        isVerifying: provider.isVerifying,
+                        onTakeSelfie: provider.takeVerificationSelfie,
                       ),
                       _section(StringConstants.aboutMe.tr()),
                       LabelWithTextFormValidatorField(

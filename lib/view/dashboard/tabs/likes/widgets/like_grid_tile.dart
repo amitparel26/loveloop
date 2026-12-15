@@ -56,7 +56,6 @@ class LikeGridTile extends StatelessWidget {
             Container(
                 decoration:
                     BoxDecoration(gradient: AppColours.cardShadeGradient)),
-
             if (like.isSuperLike)
               Positioned(
                 top: spacingSM.h,
@@ -80,14 +79,12 @@ class LikeGridTile extends StatelessWidget {
                   ),
                 ),
               ),
-
             Positioned(
               left: spacingSM.w,
               right: spacingSM.w,
               bottom: spacingSM.h,
               child: locked ? _lockedFooter() : _unlockedFooter(),
             ),
-
             if (isUnlocking)
               Container(
                 color: Colors.black45,

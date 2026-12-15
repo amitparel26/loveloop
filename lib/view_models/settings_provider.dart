@@ -46,6 +46,12 @@ class SettingsProvider with ChangeNotifier {
     notifyListeners();
   }
 
+  void setVerifiedOnly(bool value) {
+    settings.verifiedOnly = value;
+    _changed = true;
+    notifyListeners();
+  }
+
   void setVisible(bool value) {
     settings.showMeOnLoveLoop = value;
     _changed = true;

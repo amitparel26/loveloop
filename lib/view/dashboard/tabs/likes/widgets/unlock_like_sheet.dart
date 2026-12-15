@@ -55,8 +55,8 @@ Future<bool?> showUnlockLikeSheet(
                         gradient: AppColours.payPerMatchGradient,
                         shape: BoxShape.circle,
                       ),
-                      child: Icon(Icons.favorite,
-                          color: Colors.white, size: 24.r),
+                      child:
+                          Icon(Icons.favorite, color: Colors.white, size: 24.r),
                     ),
                   ),
                 ],

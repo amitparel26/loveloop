@@ -71,6 +71,34 @@ class ProfileApiService {
     }
   }
 
+  /// Uploads the photos in [photos] that are not on the server yet and puts
+  /// their server URLs in their place.
+  Future<void> uploadPending(List<String> photos) async {
+    if (FlavorsConfig.isMock) return;
+    for (var i = 0; i < photos.length; i++) {
+      if (!_isServerPhoto(photos[i])) photos[i] = await uploadPhoto(photos[i]);
+    }
+  }
+
+  /// Sends a live selfie to be matched with the photos already on the
+  /// server; returns the URL of the new verified photo. Throws
+  /// [ApiException] with the server's reason when it does not match.
+  Future<String> verifyPhoto(String selfiePath) async {
+    if (FlavorsConfig.isMock) {
+      await Future.delayed(const Duration(milliseconds: 800));
+      return selfiePath;
+    }
+    final response = await CustomHttpUtils.customHttpUtilsInstance.uploadFile(
+      apiUrl: verifyPhotoApiUrl,
+      field: 'photo',
+      bytes: await File(selfiePath).readAsBytes(),
+      filename: 'selfie.jpg',
+      mimeType: 'image/jpeg',
+    );
+    final result = CustomHttpUtils.returnResponse(response);
+    return result['data']['url'] as String;
+  }
+
   bool _isServerPhoto(String photo) => photo.contains('/storage/v1/object/');
 
   /// Uploads a local file path or a web URL and returns the signed URL.

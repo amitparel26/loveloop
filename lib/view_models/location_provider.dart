@@ -22,8 +22,7 @@ class LocationProvider with ChangeNotifier {
 
   String searchQuery = '';
 
-  List<LocationModel> get searchResults =>
-      PopularLocations.search(searchQuery);
+  List<LocationModel> get searchResults => PopularLocations.search(searchQuery);
 
   bool get isUsingCurrentLocation => activeLocation == null;
 

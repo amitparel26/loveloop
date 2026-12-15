@@ -32,7 +32,7 @@
 		<true/>
 	</dict>
 	<key>NSCameraUsageDescription</key>
-	<string>Love Loop uses the camera to take profile photos.</string>
+	<string>Love Loop uses the camera to take profile photos and your verification selfie.</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
 	<string>Love Loop uses your location to show people near you.</string>
 	<key>NSPhotoLibraryUsageDescription</key>

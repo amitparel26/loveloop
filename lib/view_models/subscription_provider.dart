@@ -132,16 +132,16 @@ class SubscriptionProvider with ChangeNotifier {
 
     String? transactionId;
     if (newPlan == SubscriptionPlanType.premiumMonthly) {
-      final result = await pay(
-          context: context, purpose: PaymentPurpose.premiumMonthly);
+      final result =
+          await pay(context: context, purpose: PaymentPurpose.premiumMonthly);
       if (result == null || !result.isSuccess) return false;
       transactionId = result.transactionId;
     }
 
     isLoading = true;
     notifyListeners();
-    final updated = await _service.changePlan(
-        plan: newPlan, transactionId: transactionId);
+    final updated =
+        await _service.changePlan(plan: newPlan, transactionId: transactionId);
     isLoading = false;
 
     if (updated == null) {
@@ -153,8 +153,8 @@ class SubscriptionProvider with ChangeNotifier {
     subscription = updated;
     notifyListeners();
     showCustomToast(
-        toastMsg: StringConstants.planActivated
-            .tr(args: [newPlan.titleKey.tr()]));
+        toastMsg:
+            StringConstants.planActivated.tr(args: [newPlan.titleKey.tr()]));
     return true;
   }
 

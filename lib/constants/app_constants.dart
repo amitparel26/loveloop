@@ -53,6 +53,7 @@ double containerFluid = 24;
 
 /// profile rules
 const int maxProfilePhotos = 6;
+/// it must be the verified selfie
 const int minProfilePhotos = 1;
 const int minAge = 18;
 const int maxAge = 80;

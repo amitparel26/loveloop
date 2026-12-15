@@ -8,6 +8,9 @@ class DiscoverySettingsModel {
   ShowMe showMe;
   bool showMeOnLoveLoop;
 
+  /// Discover shows only people with a verified photo
+  bool verifiedOnly;
+
   /// Where Discover looks for people. `null` = my current location.
   LocationModel? location;
 
@@ -17,6 +20,7 @@ class DiscoverySettingsModel {
     this.maxAge = 40,
     this.showMe = ShowMe.everyone,
     this.showMeOnLoveLoop = true,
+    this.verifiedOnly = false,
     this.location,
   });
 
@@ -27,6 +31,7 @@ class DiscoverySettingsModel {
         maxAge: json['max_age'] ?? 40,
         showMe: ShowMeExtension.fromApi(json['show_me']),
         showMeOnLoveLoop: json['show_me_on_love_loop'] ?? true,
+        verifiedOnly: json['verified_only'] ?? false,
         location: json['location'] is Map<String, dynamic>
             ? LocationModel.fromJson(json['location'])
             : null,
@@ -38,6 +43,7 @@ class DiscoverySettingsModel {
         'max_age': maxAge,
         'show_me': showMe.name,
         'show_me_on_love_loop': showMeOnLoveLoop,
+        'verified_only': verifiedOnly,
         'location': location?.toJson(),
       };
 
@@ -48,6 +54,7 @@ class DiscoverySettingsModel {
         'min_age': minAge,
         'max_age': maxAge,
         'show_me': showMe.name,
+        'verified_only': verifiedOnly,
         if (location != null) ...{
           'latitude': location!.latitude,
           'longitude': location!.longitude,

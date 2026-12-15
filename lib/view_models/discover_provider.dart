@@ -23,7 +23,8 @@ class DiscoverProvider with ChangeNotifier {
   /// last swipes, used by Rewind (Premium)
   final List<MapEntry<UserProfileModel, SwipeAction>> _history = [];
 
-  UserProfileModel? get topProfile => profiles.isNotEmpty ? profiles.first : null;
+  UserProfileModel? get topProfile =>
+      profiles.isNotEmpty ? profiles.first : null;
 
   Future<void> loadFeed() async {
     isLoading = true;
@@ -151,5 +152,6 @@ class ProfileDetailsArgs {
   /// opened from Likes You — shows Match / Pass buttons
   final String? likeId;
 
-  ProfileDetailsArgs({required this.profile, this.fromDiscover = false, this.likeId});
+  ProfileDetailsArgs(
+      {required this.profile, this.fromDiscover = false, this.likeId});
 }

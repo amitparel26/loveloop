@@ -38,26 +38,38 @@ class _DiscoverTabState extends State<DiscoverTab> {
     return SafeArea(
       bottom: false,
       child: Consumer<DiscoverProvider>(builder: (context, provider, _) {
-        return Column(
-          children: [
-            _TopBar(onFilterTap: () => provider.openFilters(context: context)),
-            Expanded(child: _buildBody(context, provider)),
-            if (provider.profiles.isNotEmpty)
-              Padding(
-                padding: EdgeInsets.symmetric(vertical: spacingMD.h),
-                child: DiscoverActionButtons(
-                  onRewind: () => provider.rewind(context: context),
-                  onNope: () => _cardController.swipe(SwipeAction.nope),
-                  onSuperLike: () =>
-                      _cardController.swipe(SwipeAction.superLike),
-                  onLike: () => _cardController.swipe(SwipeAction.like),
-                  onBoost: () => context
-                      .read<SubscriptionProvider>()
-                      .activateBoost(context: context),
+        final isEmpty = !provider.isLoading &&
+            !provider.hasError &&
+            provider.profiles.isEmpty;
+        // the empty state is centred on the whole tab, like on the other
+        // tabs, with the top bar drawn over it
+        return Stack(fit: StackFit.expand, children: [
+          if (isEmpty) Positioned.fill(child: _buildBody(context, provider)),
+          Column(
+            children: [
+              _TopBar(
+                  onFilterTap: () => provider.openFilters(context: context)),
+              Expanded(
+                  child: isEmpty
+                      ? const SizedBox.shrink()
+                      : _buildBody(context, provider)),
+              if (provider.profiles.isNotEmpty)
+                Padding(
+                  padding: EdgeInsets.symmetric(vertical: spacingMD.h),
+                  child: DiscoverActionButtons(
+                    onRewind: () => provider.rewind(context: context),
+                    onNope: () => _cardController.swipe(SwipeAction.nope),
+                    onSuperLike: () =>
+                        _cardController.swipe(SwipeAction.superLike),
+                    onLike: () => _cardController.swipe(SwipeAction.like),
+                    onBoost: () => context
+                        .read<SubscriptionProvider>()
+                        .activateBoost(context: context),
+                  ),
                 ),
-              ),
-          ],
-        );
+            ],
+          ),
+        ]);
       }),
     );
   }
@@ -94,8 +106,8 @@ class _DiscoverTabState extends State<DiscoverTab> {
             onSwiped: (profile, action) => provider.onSwiped(
                 context: context, profile: profile, action: action),
             onOpenProfile: (profile) async {
-              final action =
-                  await provider.openProfile(context: context, profile: profile);
+              final action = await provider.openProfile(
+                  context: context, profile: profile);
               if (action != null) _cardController.swipe(action);
             },
           ),
@@ -143,7 +155,8 @@ class _TopBar extends StatelessWidget {
           ),
           IconButton(
             onPressed: onFilterTap,
-            icon: Icon(Icons.tune, color: AppColours.textLabelColor, size: 26.r),
+            icon:
+                Icon(Icons.tune, color: AppColours.textLabelColor, size: 26.r),
           ),
         ],
       ),

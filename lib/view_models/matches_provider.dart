@@ -62,9 +62,8 @@ class MatchesProvider with ChangeNotifier {
   }
 
   void openChat({required BuildContext context, required MatchModel match}) {
-    NavigatorUtils.navigatorUtilsInstance.navigatorPushedName(
-        context, MyRoutes.chatScreen,
-        dataToBeSend: match);
+    NavigatorUtils.navigatorUtilsInstance
+        .navigatorPushedName(context, MyRoutes.chatScreen, dataToBeSend: match);
   }
 
   Future<bool> unmatch(
@@ -90,8 +89,7 @@ class MatchesProvider with ChangeNotifier {
   }
 
   Future<void> report({required String userId, required String reason}) async {
-    final ok =
-        await _service.reportUser(userId: userId, reason: reason);
+    final ok = await _service.reportUser(userId: userId, reason: reason);
     showCustomToast(
         toastMsg: ok
             ? StringConstants.reportSent.tr()

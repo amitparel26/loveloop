@@ -135,8 +135,7 @@ class _SwipeCardState extends State<SwipeCard> {
                             if (p.isVerified) ...[
                               SizedBox(width: spacingX.w),
                               Icon(Icons.verified,
-                                  color: AppColours.superLikeColor,
-                                  size: 22.r),
+                                  color: AppColours.superLikeColor, size: 22.r),
                             ],
                             const Spacer(),
                             if (widget.onInfoTap != null)

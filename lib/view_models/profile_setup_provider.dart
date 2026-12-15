@@ -11,12 +11,13 @@ import 'package:love_loop/service/profile/profile_service.dart';
 import 'package:love_loop/utils/navigator_utils.dart';
 import 'package:love_loop/utils/utils.dart';
 import 'package:love_loop/view_models/auth_provider.dart';
+import 'package:love_loop/view_models/photo_verification_mixin.dart';
 import 'package:provider/provider.dart';
 
 enum ProfileSetupStep { name, birthday, gender, showMe, photos, interests, bio }
 
 /// Tinder-style one-question-per-page onboarding
-class ProfileSetupProvider with ChangeNotifier {
+class ProfileSetupProvider with ChangeNotifier, PhotoVerificationMixin {
   final PageController pageController = PageController();
   final TextEditingController nameController = TextEditingController();
   final TextEditingController bioController = TextEditingController();
@@ -29,7 +30,12 @@ class ProfileSetupProvider with ChangeNotifier {
   Gender? gender;
   ShowMe? showMe;
   final List<String> photos = [];
+  @override
+  String? verifiedPhoto;
   final Set<String> interests = {};
+
+  @override
+  List<String> get verificationPhotos => photos;
 
   List<ProfileSetupStep> get steps => ProfileSetupStep.values;
 
@@ -50,7 +56,7 @@ class ProfileSetupProvider with ChangeNotifier {
       case ProfileSetupStep.showMe:
         return showMe != null;
       case ProfileSetupStep.photos:
-        return photos.length >= minProfilePhotos;
+        return hasRequiredPhotos;
       case ProfileSetupStep.interests:
         return true; // optional
       case ProfileSetupStep.bio:
@@ -111,6 +117,7 @@ class ProfileSetupProvider with ChangeNotifier {
   }
 
   void removePhoto(int index) {
+    if (photos[index] == verifiedPhoto) return; // replaced by a new selfie
     photos.removeAt(index);
     notifyListeners();
   }
@@ -154,6 +161,7 @@ class ProfileSetupProvider with ChangeNotifier {
       gender: gender,
       showMe: showMe,
       photos: List.of(photos),
+      verifiedPhoto: verifiedPhoto,
       interests: interests.toList(),
       bio: bioController.text.trim(),
     );
@@ -188,6 +196,7 @@ class ProfileSetupProvider with ChangeNotifier {
     gender = null;
     showMe = null;
     photos.clear();
+    verifiedPhoto = null;
     interests.clear();
   }
 }

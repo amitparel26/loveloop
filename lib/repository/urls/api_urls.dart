@@ -11,6 +11,7 @@ String get refreshTokenApiUrl => "$baseApiUrl/auth/refresh";
 /// profile
 String get myProfileApiUrl => "$baseApiUrl/me/profile";
 String get uploadPhotoApiUrl => "$baseApiUrl/me/photos";
+String get verifyPhotoApiUrl => "$baseApiUrl/me/photos/verify";
 String get deleteAccountApiUrl => "$baseApiUrl/me";
 String get discoverySettingsApiUrl => "$baseApiUrl/me/discovery-settings";
 String get myLocationApiUrl => "$baseApiUrl/me/location";

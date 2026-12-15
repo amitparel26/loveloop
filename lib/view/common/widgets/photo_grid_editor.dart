@@ -19,6 +19,7 @@ class PhotoGridEditor extends StatelessWidget {
     required this.onRemove,
     this.onSample,
     this.onMakeMain,
+    this.verifiedPhoto,
   });
 
   final List<String> photos;
@@ -26,6 +27,10 @@ class PhotoGridEditor extends StatelessWidget {
   final void Function(int index) onRemove;
   final VoidCallback? onSample;
   final void Function(int index)? onMakeMain;
+
+  /// Gets a verified badge and cannot be removed (it is replaced by taking
+  /// a new selfie)
+  final String? verifiedPhoto;
 
   void _showPickerSheet(BuildContext context) {
     showModalBottomSheet(
@@ -100,6 +105,7 @@ class PhotoGridEditor extends StatelessWidget {
             ),
           );
         }
+        final isVerified = photos[index] == verifiedPhoto;
         return GestureDetector(
           onTap: onMakeMain != null && index != 0
               ? () => onMakeMain!(index)
@@ -127,20 +133,33 @@ class PhotoGridEditor extends StatelessWidget {
                             tupleTextStyle: tupleExtraSmallSemiBold)),
                   ),
                 ),
-              Positioned(
-                right: spacingXS,
-                top: spacingXS,
-                child: GestureDetector(
-                  onTap: () => onRemove(index),
+              if (isVerified)
+                Positioned(
+                  left: spacingXS,
+                  top: spacingXS,
                   child: Container(
-                    padding: EdgeInsets.all(3.r),
+                    padding: EdgeInsets.all(2.r),
                     decoration: const BoxDecoration(
                         color: Colors.white, shape: BoxShape.circle),
-                    child: Icon(Icons.close,
-                        size: 14.r, color: AppColours.primary),
+                    child: Icon(Icons.verified,
+                        size: 18.r, color: AppColours.superLikeColor),
                   ),
                 ),
-              ),
+              if (!isVerified)
+                Positioned(
+                  right: spacingXS,
+                  top: spacingXS,
+                  child: GestureDetector(
+                    onTap: () => onRemove(index),
+                    child: Container(
+                      padding: EdgeInsets.all(3.r),
+                      decoration: const BoxDecoration(
+                          color: Colors.white, shape: BoxShape.circle),
+                      child: Icon(Icons.close,
+                          size: 14.r, color: AppColours.primary),
+                    ),
+                  ),
+                ),
             ],
           ),
         );

@@ -72,7 +72,8 @@ class ChatProvider with ChangeNotifier {
     notifyListeners();
     _scrollToBottom();
 
-    final sent = await _service.sendMessage(matchId: match!.id ?? '', text: text);
+    final sent =
+        await _service.sendMessage(matchId: match!.id ?? '', text: text);
     final index = messages.indexOf(pending);
     if (index != -1) {
       if (sent != null) {

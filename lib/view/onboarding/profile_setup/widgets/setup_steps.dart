@@ -10,6 +10,7 @@ import 'package:love_loop/constants/string_constants.dart';
 import 'package:love_loop/repository/mock/mock_backend.dart';
 import 'package:love_loop/utils/utils.dart';
 import 'package:love_loop/view/common/widgets/photo_grid_editor.dart';
+import 'package:love_loop/view/common/widgets/photo_verification_card.dart';
 import 'package:love_loop/view_models/profile_setup_provider.dart';
 import 'package:provider/provider.dart';
 
@@ -217,12 +218,22 @@ class PhotosStep extends StatelessWidget {
     return _StepLayout(
       title: StringConstants.addPhotos.tr(),
       subtitle: StringConstants.addPhotosHint.tr(),
-      child: PhotoGridEditor(
-        photos: provider.photos,
-        onPick: provider.pickPhoto,
-        onRemove: provider.removePhoto,
-        onSample: provider.addSamplePhoto,
-        onMakeMain: (i) => provider.reorderPhoto(i, 0),
+      child: Column(
+        children: [
+          PhotoGridEditor(
+            photos: provider.photos,
+            verifiedPhoto: provider.verifiedPhoto,
+            onPick: provider.pickPhoto,
+            onRemove: provider.removePhoto,
+            onSample: provider.addSamplePhoto,
+            onMakeMain: (i) => provider.reorderPhoto(i, 0),
+          ),
+          PhotoVerificationCard(
+            isVerified: provider.hasVerifiedPhoto,
+            isVerifying: provider.isVerifying,
+            onTakeSelfie: provider.takeVerificationSelfie,
+          ),
+        ],
       ),
     );
   }
