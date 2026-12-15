@@ -35,6 +35,15 @@ class FlavorValues {
     this.useMockApi = false,
   });
 
+  /// Live backend on Render (see love_loop_backend/render.yaml).
+  static const liveApiUrl = 'https://loveloop-api.onrender.com/api/v1';
+
+  /// One Supabase project for now, shared by every flavor
+  /// (Project Settings → Data API; both values are public).
+  static const supabaseProjectUrl = 'https://YOUR-PROJECT-REF.supabase.co';
+  static const supabasePublishableKey =
+      'sb_publishable_4mC-LL2te6SsXNpWBUn4uQ_QvHBob5V';
+
   static const _apiOverride = String.fromEnvironment('API_BASE_URL');
   static const _supabaseUrlOverride = String.fromEnvironment('SUPABASE_URL');
   static const _supabaseKeyOverride =
@@ -54,32 +63,31 @@ class FlavorValues {
                   ? 'http://10.0.2.2:3000/api/v1'
                   : 'http://localhost:3000/api/v1'),
           envFile: '.env.dev',
-          // Supabase → Project Settings → API (both values are public)
-          supabaseUrl: defineOr(
-              _supabaseUrlOverride, 'https://YOUR-DEV-PROJECT.supabase.co'),
-          supabaseAnonKey: defineOr(_supabaseKeyOverride,
-              'sb_publishable_4mC-LL2te6SsXNpWBUn4uQ_QvHBob5V'),
+          supabaseUrl: defineOr(_supabaseUrlOverride, supabaseProjectUrl),
+          supabaseAnonKey:
+              defineOr(_supabaseKeyOverride, supabasePublishableKey),
         );
       case Flavor.staging:
         return FlavorValues(
           flavor: Flavor.staging,
           name: 'Love Loop Staging',
-          baseUrl: defineOr(
-              _apiOverride, 'https://staging.api.loveloop.app/api/v1'),
+          // the live server
+          baseUrl: defineOr(_apiOverride, liveApiUrl),
           envFile: '.env.staging',
-          supabaseUrl: defineOr(
-              _supabaseUrlOverride, 'https://YOUR-STAGING-PROJECT.supabase.co'),
-          supabaseAnonKey: defineOr(_supabaseKeyOverride, ''),
+          supabaseUrl: defineOr(_supabaseUrlOverride, supabaseProjectUrl),
+          supabaseAnonKey:
+              defineOr(_supabaseKeyOverride, supabasePublishableKey),
         );
       case Flavor.prod:
         return FlavorValues(
           flavor: Flavor.prod,
           name: 'Love Loop',
-          baseUrl: defineOr(_apiOverride, 'https://api.loveloop.app/api/v1'),
+          // the live server; give prod its own once you have real users
+          baseUrl: defineOr(_apiOverride, liveApiUrl),
           envFile: '.env',
-          supabaseUrl: defineOr(
-              _supabaseUrlOverride, 'https://YOUR-PROD-PROJECT.supabase.co'),
-          supabaseAnonKey: defineOr(_supabaseKeyOverride, ''),
+          supabaseUrl: defineOr(_supabaseUrlOverride, supabaseProjectUrl),
+          supabaseAnonKey:
+              defineOr(_supabaseKeyOverride, supabasePublishableKey),
         );
     }
   }

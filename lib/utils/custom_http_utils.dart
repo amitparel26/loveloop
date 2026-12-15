@@ -28,7 +28,8 @@ class CustomHttpUtils {
 
   static CustomHttpUtils get customHttpUtilsInstance => _customHttpUtils;
 
-  static const Duration _timeout = Duration(seconds: 30);
+  // 60 s: a free Render server can take ~50 s to wake from sleep
+  static const Duration _timeout = Duration(seconds: 60);
   static const Duration _uploadTimeout = Duration(seconds: 90);
 
   /// one refresh at a time, shared by every request that got a 401
@@ -85,8 +86,7 @@ class CustomHttpUtils {
 
   Future<dynamic> delete({required String apiUrl}) async {
     log("url-- $apiUrl  Method:-- Delete");
-    return _send(
-        (headers) => http.delete(Uri.parse(apiUrl), headers: headers));
+    return _send((headers) => http.delete(Uri.parse(apiUrl), headers: headers));
   }
 
   /// multipart/form-data upload of one file

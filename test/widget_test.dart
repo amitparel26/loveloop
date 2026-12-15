@@ -12,10 +12,11 @@ void main() {
       expect(flavorFromName('unknown'), Flavor.dev);
     });
 
-    test('each flavor has its own name and API, prod uses https', () {
+    test('each flavor has its own name, dev is local, live ones use https', () {
       final values = Flavor.values.map(FlavorValues.of).toList();
       expect(values.map((v) => v.name).toSet().length, Flavor.values.length);
-      expect(values.map((v) => v.baseUrl).toSet().length, Flavor.values.length);
+      expect(FlavorValues.of(Flavor.dev).baseUrl,
+          isNot(FlavorValues.of(Flavor.prod).baseUrl));
       expect(FlavorValues.of(Flavor.prod).baseUrl, startsWith('https://'));
       expect(FlavorValues.of(Flavor.staging).baseUrl, startsWith('https://'));
       expect(values.every((v) => !v.useMockApi), isTrue);
