@@ -28,7 +28,7 @@ class CustomHttpUtils {
 
   static CustomHttpUtils get customHttpUtilsInstance => _customHttpUtils;
 
-  // 60 s: a free Render server can take ~50 s to wake from sleep
+  // 60 s: leaves room for a slow first call to the live server
   static const Duration _timeout = Duration(seconds: 60);
   static const Duration _uploadTimeout = Duration(seconds: 90);
 

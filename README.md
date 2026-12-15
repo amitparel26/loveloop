@@ -16,8 +16,8 @@ flutter run --flavor dev -t lib/config/flavors/main_mock.dart     # offline demo
 | Flavor | App id | Name | API |
 |---|---|---|---|
 | dev | `com.loveloop.app.dev` | Love Loop Dev | `http://localhost:3000/api/v1` (`10.0.2.2` on the Android emulator) |
-| staging | `com.loveloop.app.staging` | Love Loop Staging | `https://loveloop-api.onrender.com/api/v1` (live) |
-| prod | `com.loveloop.app` | Love Loop | `https://loveloop-api.onrender.com/api/v1` (live) |
+| staging | `com.loveloop.app.staging` | Love Loop Staging | `https://loveloop-api.vercel.app/api/v1` (live) |
+| prod | `com.loveloop.app` | Love Loop | `https://loveloop-api.vercel.app/api/v1` (live) |
 
 Each flavor is a separate app, so all three can be installed side by side.
 

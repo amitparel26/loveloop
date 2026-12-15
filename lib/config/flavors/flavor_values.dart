@@ -35,8 +35,8 @@ class FlavorValues {
     this.useMockApi = false,
   });
 
-  /// Live backend on Render (see love_loop_backend/render.yaml).
-  static const liveApiUrl = 'https://loveloop-api.onrender.com/api/v1';
+  /// Live backend on Vercel (project "loveloop-api").
+  static const liveApiUrl = 'https://loveloop-api.vercel.app/api/v1';
 
   /// One Supabase project for now, shared by every flavor
   /// (Project Settings → Data API; both values are public).
