@@ -1,0 +1,24 @@
+# Flutter/Dart
+.dart_tool/
+.packages
+.pub-cache/
+.pub/
+build/
+.flutter-plugins
+.flutter-plugins-dependencies
+*.iml
+.idea/*
+!.idea/runConfigurations/
+.vscode/*
+!.vscode/launch.json
+.DS_Store
+# env files with real keys
+.env
+.env.*
+# per-flavor Firebase config (add them on each machine / in CI)
+google-services.json
+GoogleService-Info.plist
+# release signing
+*.jks
+*.keystore
+key.properties
