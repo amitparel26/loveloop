@@ -40,7 +40,7 @@ class FlavorValues {
 
   /// One Supabase project for now, shared by every flavor
   /// (Project Settings → Data API; both values are public).
-  static const supabaseProjectUrl = 'https://YOUR-PROJECT-REF.supabase.co';
+  static const supabaseProjectUrl = 'https://ripptxiunhznklittxpw.supabase.co';
   static const supabasePublishableKey =
       'sb_publishable_4mC-LL2te6SsXNpWBUn4uQ_QvHBob5V';
 
